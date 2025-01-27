@@ -1,0 +1,19 @@
+/* src/styles/About.css */
+#PROFIL {
+  background-color: #f0f0f0;
+  padding: 4rem 2rem;
+  text-align: center;
+  width: 100%;
+    height: 100vh;
+}
+
+#PROFIL h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+#PROFIL p {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}

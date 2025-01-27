@@ -1,0 +1,279 @@
+/* Styles pour les grands écrans */
+@media (min-width: 1024px) {
+  .header {
+    background-color: #1c1c1c;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+
+  .header_logo {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Press Start 2P', cursive;
+    color: #00aaff;
+    text-decoration: none;
+    padding-left: 2rem;
+  }
+
+  .menu_icon {
+    display: none; /* Caché sur grands écrans */
+  }
+
+  .header_nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .header_nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .header_nav li {
+    margin: 0;
+  }
+
+  .header_nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    /* font-weight: bold; */
+    padding: 0.5rem 1rem;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s, border-bottom 0.3s;
+  }
+
+  .header_nav a:hover, .header_nav a.active {
+    color: #00aaff;
+  }
+
+  .header_nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #00aaff;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.4s ease-in-out;
+  }
+
+  .header_nav a:hover::after,
+  .header_nav a.active::after {
+    width: 100%;
+  }
+  .header.scrolled {
+    background-color: rgba(0, 0, 0, 0.74); /* Changer la couleur de fond lorsque scrollé */
+  }
+}
+
+/* Styles pour les écrans intermédiaires */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .header {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+
+  .header_logo {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Press Start 2P', cursive;
+    color: #00aaff;
+    text-decoration: none;
+    padding-left: 1rem;
+  }
+
+  .menu_icon {
+    display: none; /* Caché sur les écrans intermédiaires */
+  }
+
+  .header_nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .header_nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .header_nav li {
+    margin: 0;
+  }
+
+  .header_nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding-bottom: 0.5rem;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s, border-bottom 0.3s;
+  }
+
+  .header_nav a:hover, .header_nav a.active {
+    color: #00aaff;
+  }
+
+  .header_nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #00aaff;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.4s ease-in-out;
+  }
+
+  .header_nav a:hover::after,
+  .header_nav a.active::after {
+    width: 100%;
+  }
+  .header.scrolled {
+    background-color: rgba(0, 0, 0, 0.74); /* Changer la couleur de fond lorsque scrollé */
+  }
+}
+
+/* Styles pour les petits écrans */
+@media (max-width: 768px) {
+  .header.scrolled {
+    background-color: rgba(0, 0, 0, 0.74); /* Changer la couleur de fond lorsque scrollé */
+  }
+  .header {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+  .header.open {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+  
+  .header_logo {
+    font-size: 25px;
+    font-weight: 700;
+    font-family: 'Press Start 2P', sans-serif;
+    color: #00aaff;
+    text-decoration: none;
+    z-index: 1001;
+    position: relative;
+  }
+  
+
+  .header_nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #1c1c1c;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    text-align: left;
+    padding: 1rem;
+    z-index: 1000;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .header_nav.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .header_nav ul {
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header_nav li {
+    margin: 0.5rem 0;
+    list-style: none;
+  }
+
+  .header_nav a {
+    font-size: 16px;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .header_nav a:hover, .header_nav a.active {
+    color: #00aaff;
+    background-color: rgba(0, 170, 255, 0.1);
+  }
+
+  .menu_icon {
+    display: block;
+    z-index: 1002;
+    height: 30px;
+    color: #00aaff;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .menu_icon.open {
+    transform: rotate(180deg);
+    opacity: 0.8;
+  }
+
+  .menu_icon.closed {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  
+  
+}
