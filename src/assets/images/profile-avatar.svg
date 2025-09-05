@@ -1,0 +1,51 @@
+<!-- Photo de profil moderne et professionnelle -->
+<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="profileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="avatarGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.3);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0.1);stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Arrière-plan avec gradient -->
+  <rect width="300" height="300" rx="20" fill="url(#profileBg)"/>
+  
+  <!-- Effet de lumière -->
+  <circle cx="150" cy="150" r="120" fill="url(#avatarGlow)" opacity="0.6"/>
+  
+  <!-- Avatar stylisé -->
+  <circle cx="150" cy="150" r="80" fill="rgba(255,255,255,0.9)"/>
+  
+  <!-- Tête -->
+  <circle cx="150" cy="130" r="25" fill="#8B4513" opacity="0.8"/>
+  
+  <!-- Corps -->
+  <rect x="125" y="155" width="50" height="60" rx="25" fill="#2E4F88" opacity="0.8"/>
+  
+  <!-- Détails du visage -->
+  <circle cx="142" cy="125" r="2" fill="#000"/>
+  <circle cx="158" cy="125" r="2" fill="#000"/>
+  <path d="M 145 135 Q 150 140 155 135" stroke="#000" stroke-width="2" fill="none"/>
+  
+  <!-- Badge développeur -->
+  <rect x="110" y="200" width="80" height="25" rx="12" fill="rgba(255,255,255,0.9)"/>
+  <text x="150" y="217" text-anchor="middle" fill="#667eea" font-family="Arial, sans-serif" font-size="12" font-weight="bold">DEVELOPER</text>
+  
+  <!-- Icônes tech flottantes -->
+  <circle cx="80" cy="80" r="15" fill="rgba(255,255,255,0.8)"/>
+  <text x="80" y="86" text-anchor="middle" fill="#667eea" font-family="Arial" font-size="14" font-weight="bold">⚛️</text>
+  
+  <circle cx="220" cy="80" r="15" fill="rgba(255,255,255,0.8)"/>
+  <text x="220" y="86" text-anchor="middle" fill="#764ba2" font-family="Arial" font-size="14" font-weight="bold">💻</text>
+  
+  <circle cx="80" cy="220" r="15" fill="rgba(255,255,255,0.8)"/>
+  <text x="80" y="226" text-anchor="middle" fill="#f093fb" font-family="Arial" font-size="14" font-weight="bold">🚀</text>
+  
+  <circle cx="220" cy="220" r="15" fill="rgba(255,255,255,0.8)"/>
+  <text x="220" y="226" text-anchor="middle" fill="#f5576c" font-family="Arial" font-size="14" font-weight="bold">✨</text>
+</svg>

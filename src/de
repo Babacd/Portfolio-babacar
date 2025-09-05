@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using System.Data;
+using MySql.Data.MySqlClient; //Base de données MYSQL
+
+namespace GestionContacts
+{
+    class Connection
+    {
+        String cnstring;
+        MySqlConnection cn;//Mysql
+
+        //Methode pour creer la connexion
+        public Connection()
+        {
+            cnstring = "datasource=localhost;Database=gescontacts;username=babacar;password=759014"; //chaine de connexion MYSQL
+            cn = new MySqlConnection(cnstring); //pour MySql
+        }
+        //Methode pour ouvrir la connexion
+        public void ouvrir()
+        {
+            if (cn.State == ConnectionState.Closed)
+                cn.Open();
+        }
+
+        //Methode pour fermer la connexion
+        public void fermer()
+        {
+            if (cn.State == ConnectionState.Open)
+                cn.Close();
+        }
+
+        //methode qui permet de charger les données dans un datagrid deux en un 
+        public void chargerdatagrid(String req, DataGridView dg) //a charger pour DataGridView using System.Windows.Forms;
+        {
+            ouvrir();
+            MySqlCommand cmd = new MySqlCommand(req, cn);
+            MySqlDataReader rd = cmd.ExecuteReader(); //DataReader permet de lire des données - 
+            //ExcuteReader permet de lier des données à DataReader, Utiliser pour obtenir les resultats de la requete comme un objet DataReader
+            DataTable dt = new DataTable(); // a charger using System.Data;
+            //il represente une seule table dans la base de données il comporte des lignes et des colonnes 
+            dt.Load(rd);
+            fermer();
+            dg.DataSource = dt;
+        }
+
+        //Méthode permettant d'executer une requete 
+        public void executerequete(String req)
+        {
+            ouvrir();
+            MySqlCommand cmd = new MySqlCommand(req);
+            cmd.Connection = cn;
+            try
+            {
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur lors de l'insertion" + ex.ToString());
+            }
+            fermer();
+        }
+
+        //methode permettant de gerer l'authentification
+        public Boolean Controluser(String req)
+        {
+            ouvrir();
+            MySqlDataAdapter dta = new MySqlDataAdapter(req, cn);
+            DataTable dt = new DataTable();
+            dta.Fill(dt);
+            fermer();
+            if (dt.Rows.Count == 1)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
+        }
+
+        public void testerConnexion()
+        {
+            try
+            {
+                ouvrir();
+                MessageBox.Show("Connexion réussie !");
+                fermer();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Connexion échouée : " + ex.Message);
+            }
+        }
+
+
+      
+
+
+
+
+
+
+    }
+}

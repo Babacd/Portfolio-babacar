@@ -1,0 +1,423 @@
+/* Global Responsive Fixes - Améliorations pour mobile */
+
+/* Variables responsive globales */
+:root {
+  --mobile-padding: 1rem;
+  --tablet-padding: 2rem;
+  --desktop-padding: 3rem;
+}
+
+/* Corrections globales pour tous les écrans */
+* {
+  box-sizing: border-box;
+}
+
+/* Améliorations pour tablettes */
+@media (max-width: 1024px) {
+  .projects-container,
+  .about-container,
+  .competences-container,
+  .contact-container {
+    padding: 0 var(--tablet-padding) !important;
+    max-width: 100% !important;
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)) !important;
+  }
+}
+
+/* Corrections principales pour mobile (768px et moins) */
+@media (max-width: 768px) {
+  /* Header mobile amélioré */
+  .ultra-header {
+    padding: 0 1rem !important;
+  }
+  
+  .header-container {
+    padding: 0 1rem !important;
+  }
+  
+  .hamburger-menu {
+    display: flex !important;
+    z-index: 9999 !important;
+  }
+  
+  .ultra-nav {
+    position: fixed !important;
+    top: var(--header-height, 80px) !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - var(--header-height, 80px)) !important;
+    background: rgba(10, 10, 26, 0.98) !important;
+    backdrop-filter: blur(20px) !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 2rem 1rem !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 9998 !important;
+  }
+  
+  .ultra-nav.mobile-open {
+    transform: translateX(0) !important;
+  }
+  
+  .nav-list {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  
+  .nav-link {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 1rem 1.5rem !important;
+    font-size: 1rem !important;
+    border-radius: 15px !important;
+    text-align: center !important;
+  }
+  
+  /* Accueil mobile */
+  .accueil-container {
+    flex-direction: column !important;
+    text-align: center !important;
+    margin-top: 6rem !important;
+    padding: 0 1rem !important;
+    min-height: calc(100vh - 6rem) !important;
+    justify-content: center !important;
+  }
+  
+  .accueil-text {
+    text-align: center !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .highlight {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .accueil-text h1 {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .accueil-text p {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* About mobile */
+  .about-container {
+    padding: 0 1rem !important;
+  }
+  
+  .about-content {
+    flex-direction: column !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+  
+  .profile-section {
+    order: -1 !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .profile-photo-wrapper {
+    width: 250px !important;
+    height: 250px !important;
+    margin: 0 auto !important;
+  }
+  
+  .about-text {
+    text-align: center !important;
+  }
+  
+  .about-title {
+    font-size: 2.5rem !important;
+    text-align: center !important;
+  }
+  
+  /* Compétences mobile */
+  .competences-container {
+    padding: 0 1rem !important;
+  }
+  
+  .competences-title {
+    font-size: 2.5rem !important;
+    text-align: center !important;
+  }
+  
+  .competences-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  
+  .competence-category {
+    padding: 1.5rem !important;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+    gap: 1rem !important;
+  }
+  
+  /* Projets mobile */
+  .projects-container {
+    padding: 0 1rem !important;
+  }
+  
+  .projects-title {
+    font-size: 2.5rem !important;
+    text-align: center !important;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  
+  .project-card {
+    margin: 0 !important;
+  }
+  
+  .category-filters {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.8rem !important;
+  }
+  
+  .filter-btn {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  
+  .project-actions {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  .action-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  
+  /* Contact mobile */
+  .contact-container {
+    padding: 0 1rem !important;
+  }
+  
+  .contact-content {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+  
+  .contact-info,
+  .contact-form {
+    width: 100% !important;
+  }
+  
+  .contact-title {
+    font-size: 2.5rem !important;
+    text-align: center !important;
+  }
+  
+  .form-group {
+    width: 100% !important;
+  }
+  
+  .form-row {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  /* Footer mobile */
+  .footer-container {
+    padding: 0 1rem !important;
+  }
+  
+  .footer-content {
+    flex-direction: column !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+  
+  .footer-section {
+    text-align: center !important;
+  }
+  
+  .social-links {
+    justify-content: center !important;
+  }
+}
+
+/* Corrections pour très petits écrans (480px et moins) */
+@media (max-width: 480px) {
+  /* Réductions supplémentaires pour petits écrans */
+  .accueil-container {
+    padding: 0 0.8rem !important;
+    margin-top: 5rem !important;
+  }
+  
+  .highlight {
+    font-size: 2rem !important;
+  }
+  
+  .accueil-text h1 {
+    font-size: 1.8rem !important;
+  }
+  
+  .about-title,
+  .competences-title,
+  .projects-title,
+  .contact-title {
+    font-size: 2rem !important;
+  }
+  
+  .profile-photo-wrapper {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  
+  .project-card {
+    border-radius: 15px !important;
+  }
+  
+  .project-content {
+    padding: 1.5rem !important;
+  }
+  
+  .tech-badge {
+    font-size: 0.7rem !important;
+    padding: 0.4rem 0.8rem !important;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)) !important;
+  }
+  
+  .nav-link {
+    font-size: 0.9rem !important;
+    padding: 0.8rem 1rem !important;
+  }
+  
+  .header-container {
+    padding: 0 0.8rem !important;
+  }
+  
+  .ultra-nav {
+    padding: 1.5rem 0.8rem !important;
+  }
+}
+
+/* Corrections pour écrans extra larges */
+@media (min-width: 1400px) {
+  .accueil-container,
+  .about-container,
+  .competences-container,
+  .projects-container,
+  .contact-container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Corrections pour la hauteur d'écran réduite */
+@media (max-height: 600px) and (max-width: 768px) {
+  .ultra-nav {
+    height: 100vh !important;
+    top: 0 !important;
+    padding-top: 6rem !important;
+  }
+  
+  .nav-list {
+    gap: 0.8rem !important;
+  }
+  
+  .nav-link {
+    padding: 0.8rem 1rem !important;
+  }
+}
+
+/* Amélioration des scrollbars sur mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 2px;
+  }
+}
+
+/* Corrections pour les conteneurs qui débordent */
+@media (max-width: 768px) {
+  .projects-controls {
+    padding: 0 !important;
+    margin: 0 auto 3rem auto !important;
+    width: 100% !important;
+  }
+  
+  .search-container {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  
+  .search-input {
+    width: 100% !important;
+    font-size: 16px !important; /* Évite le zoom sur iOS */
+  }
+  
+  .about-text p,
+  .project-description,
+  .competence-description {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  
+  /* Correction des images qui débordent */
+  .project-image,
+  .profile-photo,
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* Amélioration de la navigation tactile */
+@media (max-width: 768px) {
+  .nav-link,
+  .filter-btn,
+  .action-btn,
+  .contact-btn,
+  .social-link {
+    min-height: 44px !important; /* Taille minimale recommandée pour le tactile */
+    touch-action: manipulation !important;
+  }
+  
+  /* Désactiver le zoom sur double-tap */
+  * {
+    touch-action: manipulation !important;
+  }
+}
+
+/* Corrections spécifiques pour Safari mobile */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    .ultra-nav {
+      height: -webkit-fill-available !important;
+    }
+    
+    .accueil-container {
+      min-height: -webkit-fill-available !important;
+    }
+  }
+}

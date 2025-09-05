@@ -1,0 +1,125 @@
+/* Navigation Fixes - Corrections spécifiques pour la barre de navigation */
+
+/* Corrections de z-index pour éviter les superpositions */
+.ultra-header {
+  z-index: 1000 !important;
+}
+
+.scroll-progress-bar {
+  z-index: 1001 !important;
+}
+
+.nav-particles {
+  z-index: 999 !important;
+}
+
+.hamburger-btn {
+  z-index: 1002 !important;
+}
+
+/* Navigation mobile - corrections */
+@media (max-width: 768px) {
+  .ultra-nav {
+    z-index: 998 !important;
+  }
+  
+  .ultra-nav.mobile-open {
+    display: flex !important;
+    visibility: visible !important;
+  }
+  
+  .mobile-overlay {
+    z-index: 997 !important;
+  }
+  
+  /* S'assurer que le contenu ne passe pas sous la navigation */
+  .nav-list {
+    margin-top: 2rem !important;
+  }
+  
+  /* Forcer l'affichage du bouton hamburger sur mobile */
+  .hamburger-btn {
+    display: flex !important;
+  }
+}
+
+/* Navigation desktop - corrections */
+@media (min-width: 769px) {
+  .ultra-nav {
+    display: flex !important;
+    position: static !important;
+    transform: none !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    height: auto !important;
+    width: auto !important;
+    z-index: auto !important;
+  }
+  
+  .hamburger-btn {
+    display: none !important;
+  }
+  
+  .mobile-overlay {
+    display: none !important;
+  }
+}
+
+/* Correction pour le scroll vers les sections */
+section {
+  scroll-margin-top: 100px !important;
+}
+
+/* Amélioration de la visibilité des liens actifs */
+.nav-link.active {
+  color: #667eea !important;
+  font-weight: 600 !important;
+}
+
+.nav-link.active .nav-indicator {
+  width: 80% !important;
+  opacity: 1 !important;
+}
+
+/* Correction du fond de la navigation mobile */
+@media (max-width: 768px) {
+  .ultra-nav {
+    background: rgba(10, 10, 26, 0.98) !important;
+    backdrop-filter: blur(20px) !important;
+  }
+}
+
+/* Correction pour éviter que la navigation cache le contenu */
+.accueil-container,
+.about-container,
+.competences-container,
+.projects-container,
+.contact-container {
+  padding-top: 100px !important;
+}
+
+/* Amélioration de l'accessibilité */
+.nav-link:focus {
+  outline: 2px solid #667eea !important;
+  outline-offset: 2px !important;
+}
+
+.hamburger-btn:focus {
+  outline: 2px solid #667eea !important;
+  outline-offset: 2px !important;
+}
+
+/* Correction pour les transitions */
+.ultra-nav {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Assurer que les particules ne gênent pas */
+.nav-particles {
+  pointer-events: none !important;
+}
+
+/* Correction de la barre de progression */
+.scroll-progress-bar {
+  pointer-events: none !important;
+}

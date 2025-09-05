@@ -97,21 +97,55 @@
   font-size: 20px;
 }
 
-/* Responsivité */
+/* Responsivité améliorée */
 @media (max-width: 768px) {
   .accueil-container {
-    flex-direction: column;
-    text-align: center;
-    margin-top: 100px;
-
+    flex-direction: column !important;
+    text-align: center !important;
+    margin-top: 6rem !important;
+    padding: 0 1rem !important;
+    min-height: calc(100vh - 6rem) !important;
+    justify-content: center !important;
   }
-  .highlight{
-    font-size: 50px;
+  
+  .highlight {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
   }
 
   .accueil-text {
-    text-align: center;
+    text-align: center !important;
+    margin-bottom: 2rem !important;
   }
   
+  .accueil-text h1 {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .accueil-text p {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+}
 
+@media (max-width: 480px) {
+  .accueil-container {
+    margin-top: 5rem !important;
+    padding: 0 0.8rem !important;
+  }
+  
+  .highlight {
+    font-size: 2rem !important;
+  }
+  
+  .accueil-text h1 {
+    font-size: 1.8rem !important;
+  }
+  
+  .hello {
+    font-size: 16px !important;
+  }
 }

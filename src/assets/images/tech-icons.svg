@@ -1,0 +1,52 @@
+<!-- Icônes des technologies avec style moderne -->
+<svg width="400" height="100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="reactGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#61dafb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#21b5d6;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#68a063;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3c5e37;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="jsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f7df1e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4b806;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="mongoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4db33d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b8e2a;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="techGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- React Icon -->
+  <circle cx="50" cy="50" r="30" fill="url(#reactGradient)" filter="url(#techGlow)"/>
+  <text x="50" y="60" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="bold">⚛</text>
+  <text x="50" y="85" text-anchor="middle" fill="#61dafb" font-family="Arial, sans-serif" font-size="10" font-weight="bold">REACT</text>
+  
+  <!-- Node.js Icon -->
+  <circle cx="150" cy="50" r="30" fill="url(#nodeGradient)" filter="url(#techGlow)"/>
+  <text x="150" y="58" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="bold">◬</text>
+  <text x="150" y="85" text-anchor="middle" fill="#68a063" font-family="Arial, sans-serif" font-size="10" font-weight="bold">NODE.JS</text>
+  
+  <!-- JavaScript Icon -->
+  <circle cx="250" cy="50" r="30" fill="url(#jsGradient)" filter="url(#techGlow)"/>
+  <text x="250" y="58" text-anchor="middle" fill="#333" font-family="Arial, sans-serif" font-size="18" font-weight="bold">JS</text>
+  <text x="250" y="85" text-anchor="middle" fill="#f7df1e" font-family="Arial, sans-serif" font-size="10" font-weight="bold">JAVASCRIPT</text>
+  
+  <!-- MongoDB Icon -->
+  <circle cx="350" cy="50" r="30" fill="url(#mongoGradient)" filter="url(#techGlow)"/>
+  <text x="350" y="58" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="18" font-weight="bold">🍃</text>
+  <text x="350" y="85" text-anchor="middle" fill="#4db33d" font-family="Arial, sans-serif" font-size="10" font-weight="bold">MONGODB</text>
+</svg>
