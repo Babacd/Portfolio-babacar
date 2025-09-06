@@ -1,0 +1,53 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="portfolioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#portfolioGrad)"/>
+  
+  <!-- Stars -->
+  <circle cx="50" cy="50" r="1" fill="white" opacity="0.8"/>
+  <circle cx="150" cy="30" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="300" cy="70" r="1" fill="white" opacity="0.9"/>
+  <circle cx="350" cy="40" r="0.8" fill="white" opacity="0.7"/>
+  <circle cx="80" cy="120" r="1.2" fill="white" opacity="0.5"/>
+  <circle cx="320" cy="180" r="1" fill="white" opacity="0.8"/>
+  <circle cx="100" cy="250" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="370" cy="220" r="0.9" fill="white" opacity="0.7"/>
+  
+  <!-- Portfolio Screen -->
+  <rect x="50" y="80" width="300" height="180" rx="15" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2" filter="url(#glow)"/>
+  
+  <!-- Header -->
+  <rect x="70" y="100" width="260" height="30" rx="5" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="85" cy="115" r="8" fill="rgba(255,255,255,0.3)"/>
+  <rect x="250" y="110" width="60" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+  
+  <!-- Content Sections -->
+  <rect x="70" y="145" width="120" height="80" rx="8" fill="rgba(255,255,255,0.15)"/>
+  <rect x="210" y="145" width="120" height="80" rx="8" fill="rgba(255,255,255,0.15)"/>
+  
+  <!-- Lines in sections -->
+  <line x1="80" y1="165" x2="150" y2="165" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <line x1="80" y1="180" x2="140" y2="180" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <line x1="80" y1="195" x2="160" y2="195" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  
+  <line x1="220" y1="165" x2="290" y2="165" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <line x1="220" y1="180" x2="280" y2="180" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <line x1="220" y1="195" x2="300" y2="195" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  
+  <!-- Code symbols -->
+  <text x="200" y="45" font-family="monospace" font-size="14" fill="white" opacity="0.8">&lt;/&gt;</text>
+  <text x="120" y="280" font-family="monospace" font-size="12" fill="white" opacity="0.6">Portfolio</text>
+</svg>
