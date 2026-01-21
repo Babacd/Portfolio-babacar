@@ -9,9 +9,13 @@ import {
   faPaperPlane,
   faRocket,
   faStar,
-  faHeart
+  faHeart,
+  faSpinner,
+  faCheck,
+  faTimes
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedin, faWhatsapp, faTelegram } from "@fortawesome/free-brands-svg-icons";
+import emailjs from 'emailjs-com';
 
 
 const Contact = () => {
@@ -22,9 +26,19 @@ const Contact = () => {
     message: "",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [formStatus, setFormStatus] = useState({
+    isLoading: false,
+    isSuccess: false,
+    isError: false,
+    message: ""
+  });
+
   const particlesRef = useRef(null);
+
+  // Initialisation d'EmailJS avec User ID (méthode alternative)
+  useEffect(() => {
+    emailjs.init("YA4TSs8c6nwrjQ53HOuD8"); // Essai avec votre clé comme User ID
+  }, []);
 
   // Créer les particules animées
   useEffect(() => {
@@ -68,25 +82,102 @@ const Contact = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setIsSubmitting(true);
+    setFormStatus({ isLoading: true, isSuccess: false, isError: false, message: "" });
 
-    // Simulation d'envoi
-    setTimeout(() => {
-      console.log("Données du formulaire soumises :", formData);
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
+    // Pour le développement : simulation
+    if (window.location.hostname === 'localhost') {
+      setTimeout(() => {
+        setFormStatus({
+          isLoading: false,
+          isSuccess: true,
+          isError: false,
+          message: "Mode développement - Le formulaire fonctionne ! Déployez pour les vrais emails."
+        });
+
+        setFormData({ name: "", email: "", objet: "", message: "" });
+        
+        setTimeout(() => {
+          setFormStatus(prev => ({ ...prev, isSuccess: false, message: "" }));
+        }, 5000);
+      }, 2000);
+      return;
+    }
+
+    // Pour la production : EmailJS + Netlify Forms en fallback
+    try {
+      console.log('Tentative d\'envoi EmailJS...');
       
-      // Remettre les champs du formulaire à zéro après soumission
-      setFormData({
-        name: "",
-        email: "",
-        objet: "",
-        message: "",
+      const result = await emailjs.send(
+        'service_7bzeocp',
+        'template_z3vad5i',
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.objet,
+          message: formData.message
+        }
+      );
+
+      console.log('Email envoyé avec succès:', result);
+      
+      setFormStatus({
+        isLoading: false,
+        isSuccess: true,
+        isError: false,
+        message: "Message envoyé avec succès ! Je vous répondrai bientôt."
       });
 
-      // Reset success message after 3 seconds
-      setTimeout(() => setSubmitSuccess(false), 3000);
-    }, 2000);
+      setFormData({ name: "", email: "", objet: "", message: "" });
+
+      setTimeout(() => {
+        setFormStatus(prev => ({ ...prev, isSuccess: false, message: "" }));
+      }, 5000);
+
+    } catch (emailError) {
+      console.warn('EmailJS a échoué, tentative avec Netlify Forms...', emailError);
+      
+      // Fallback vers Netlify Forms
+      try {
+        const formElement = event.target;
+        const netlifyFormData = new FormData(formElement);
+        
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(netlifyFormData).toString()
+        });
+
+        if (response.ok) {
+          setFormStatus({
+            isLoading: false,
+            isSuccess: true,
+            isError: false,
+            message: "Message envoyé avec succès via Netlify ! Je vous répondrai bientôt."
+          });
+
+          setFormData({ name: "", email: "", objet: "", message: "" });
+          
+          setTimeout(() => {
+            setFormStatus(prev => ({ ...prev, isSuccess: false, message: "" }));
+          }, 5000);
+        } else {
+          throw new Error('Netlify Forms failed');
+        }
+      } catch (netlifyError) {
+        console.error('Tous les systèmes ont échoué:', netlifyError);
+        
+        setFormStatus({
+          isLoading: false,
+          isSuccess: false,
+          isError: true,
+          message: "Erreur technique. Contactez-moi directement via WhatsApp."
+        });
+
+        setTimeout(() => {
+          setFormStatus(prev => ({ ...prev, isError: false, message: "" }));
+        }, 5000);
+      }
+    }
   };
 
   const containerVariants = {
@@ -198,19 +289,36 @@ const Contact = () => {
             </p>
           </div>
 
-          {submitSuccess && (
+          {/* Messages de statut */}
+          {formStatus.message && (
             <motion.div 
-              className="success-message"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
+              className={`form-message ${formStatus.isSuccess ? 'success' : formStatus.isError ? 'error' : ''}`}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
             >
-              <FontAwesomeIcon icon={faHeart} />
-              Message envoyé avec succès ! Je vous réponds très bientôt 🚀
+              <FontAwesomeIcon 
+                icon={formStatus.isSuccess ? faCheck : faTimes} 
+                className="message-icon"
+              />
+              {formStatus.message}
             </motion.div>
           )}
 
-          <form onSubmit={handleSubmit} className="modern-form">
+          <form 
+            onSubmit={handleSubmit} 
+            className="modern-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+          >
+            {/* Champ caché pour Netlify */}
+            <input type="hidden" name="form-name" value="contact" />
+            
+            {/* Honeypot pour éviter le spam */}
+            <div style={{ display: 'none' }}>
+              <input name="bot-field" />
+            </div>
             <motion.div className="form-row" variants={itemVariants}>
               <div className="input-group">
                 <input
@@ -266,15 +374,15 @@ const Contact = () => {
 
             <motion.button 
               type="submit" 
-              className={`modern-submit-btn ${isSubmitting ? 'submitting' : ''}`}
-              disabled={isSubmitting}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className={`modern-submit-btn ${formStatus.isLoading ? 'submitting' : ''}`}
+              disabled={formStatus.isLoading}
+              whileHover={!formStatus.isLoading ? { scale: 1.05 } : {}}
+              whileTap={!formStatus.isLoading ? { scale: 0.95 } : {}}
               variants={itemVariants}
             >
-              {isSubmitting ? (
+              {formStatus.isLoading ? (
                 <>
-                  <div className="loading-spinner"></div>
+                  <FontAwesomeIcon icon={faSpinner} className="loading-icon" />
                   Envoi en cours...
                 </>
               ) : (
