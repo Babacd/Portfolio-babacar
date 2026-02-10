@@ -4,9 +4,13 @@
 .projects-section {
   min-height: 100vh;
   padding: 100px 0;
-  background:
-    radial-gradient(ellipse at center, #0f0f23 0%, #000000 100%),
-    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  /* background: radial-gradient(
+    ellipse at center,
+    rgba(15, 15, 35, 0.8) 0%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px); */
   position: relative;
   overflow: hidden;
 }
@@ -32,7 +36,11 @@
 .nebula-1 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(102, 126, 234, 0.3) 0%,
+    transparent 70%
+  );
   top: 10%;
   left: 10%;
   animation-delay: 0s;
@@ -41,7 +49,11 @@
 .nebula-2 {
   width: 250px;
   height: 250px;
-  background: radial-gradient(circle, rgba(255, 119, 198, 0.25) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 119, 198, 0.25) 0%,
+    transparent 70%
+  );
   top: 60%;
   right: 15%;
   animation-delay: -3s;
@@ -50,14 +62,17 @@
 .nebula-3 {
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(120, 219, 255, 0.2) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(120, 219, 255, 0.2) 0%,
+    transparent 70%
+  );
   bottom: 20%;
   left: 50%;
   animation-delay: -6s;
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0px) scale(1);
@@ -131,7 +146,7 @@
 }
 
 .gradient-text::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -10px;
   left: 50%;
@@ -259,24 +274,32 @@
 
 /* Cartes de projets simplifiées */
 .project-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   overflow: hidden;
   backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .project-card:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(102, 126, 234, 0.3);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(102, 126, 234, 0.4);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(102, 126, 234, 0.12),
+    inset 0 0 40px rgba(102, 126, 234, 0.04);
 }
 
 .project-card.featured {
   border: 2px solid rgba(102, 126, 234, 0.5);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+  box-shadow:
+    0 10px 30px rgba(102, 126, 234, 0.2),
+    0 0 60px rgba(102, 126, 234, 0.08);
 }
 
 .project-image-container {
@@ -405,43 +428,124 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .projects-title {
-    font-size: 3rem;
+  .projects-section {
+    padding: 60px 0;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .category-filters {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .filter-btn {
-    justify-content: center;
-  }
-
-  .project-actions {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 480px) {
   .projects-container {
     padding: 0 1rem;
   }
 
+  .projects-header {
+    margin-bottom: 2rem;
+  }
+
   .projects-title {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    letter-spacing: -1px;
   }
 
   .projects-subtitle {
-    font-size: 1.1rem;
+    font-size: 1rem;
+  }
+
+  .projects-controls {
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .category-filters {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    gap: 0.6rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+
+  .category-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .project-image-container {
+    height: 200px;
   }
 
   .project-content {
     padding: 1.5rem;
+  }
+
+  .project-title {
+    font-size: 1.3rem;
+  }
+
+  .project-description {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-technologies {
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tech-badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .project-actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .action-btn {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-section {
+    padding: 40px 0;
+  }
+
+  .projects-container {
+    padding: 0 0.8rem;
+  }
+
+  .projects-title {
+    font-size: 1.8rem;
+  }
+
+  .projects-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .project-image-container {
+    height: 180px;
+  }
+
+  .project-content {
+    padding: 1.2rem;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
   }
 }

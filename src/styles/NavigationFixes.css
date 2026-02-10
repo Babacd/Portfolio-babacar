@@ -2,124 +2,95 @@
 
 /* Corrections de z-index pour éviter les superpositions */
 .ultra-header {
-  z-index: 1000 !important;
+  z-index: 1000;
 }
 
 .scroll-progress-bar {
-  z-index: 1001 !important;
+  z-index: 1001;
+  pointer-events: none;
 }
 
 .nav-particles {
-  z-index: 999 !important;
+  z-index: 999;
+  pointer-events: none;
 }
 
 .hamburger-btn {
-  z-index: 1002 !important;
+  z-index: 1002;
 }
 
 /* Navigation mobile - corrections */
 @media (max-width: 768px) {
   .ultra-nav {
-    z-index: 998 !important;
+    z-index: 998;
+    background: rgba(10, 10, 26, 0.98);
+    backdrop-filter: blur(20px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   .ultra-nav.mobile-open {
-    display: flex !important;
-    visibility: visible !important;
+    display: flex;
+    visibility: visible;
   }
-  
+
   .mobile-overlay {
-    z-index: 997 !important;
+    z-index: 997;
   }
-  
-  /* S'assurer que le contenu ne passe pas sous la navigation */
+
   .nav-list {
-    margin-top: 2rem !important;
+    margin-top: 2rem;
   }
-  
-  /* Forcer l'affichage du bouton hamburger sur mobile */
+
   .hamburger-btn {
-    display: flex !important;
+    display: flex;
   }
 }
 
 /* Navigation desktop - corrections */
 @media (min-width: 769px) {
   .ultra-nav {
-    display: flex !important;
-    position: static !important;
-    transform: none !important;
-    background: none !important;
-    backdrop-filter: none !important;
-    height: auto !important;
-    width: auto !important;
-    z-index: auto !important;
+    display: flex;
+    position: static;
+    transform: none;
+    background: none;
+    backdrop-filter: none;
+    height: auto;
+    width: auto;
+    z-index: auto;
   }
-  
+
   .hamburger-btn {
-    display: none !important;
+    display: none;
   }
-  
+
   .mobile-overlay {
-    display: none !important;
+    display: none;
   }
 }
 
 /* Correction pour le scroll vers les sections */
 section {
-  scroll-margin-top: 100px !important;
+  scroll-margin-top: 100px;
 }
 
 /* Amélioration de la visibilité des liens actifs */
 .nav-link.active {
-  color: #667eea !important;
-  font-weight: 600 !important;
+  color: #667eea;
+  font-weight: 600;
 }
 
 .nav-link.active .nav-indicator {
-  width: 80% !important;
-  opacity: 1 !important;
-}
-
-/* Correction du fond de la navigation mobile */
-@media (max-width: 768px) {
-  .ultra-nav {
-    background: rgba(10, 10, 26, 0.98) !important;
-    backdrop-filter: blur(20px) !important;
-  }
-}
-
-/* Correction pour éviter que la navigation cache le contenu */
-.accueil-container,
-.about-container,
-.competences-container,
-.projects-container,
-.contact-container {
-  padding-top: 100px !important;
+  width: 80%;
+  opacity: 1;
 }
 
 /* Amélioration de l'accessibilité */
 .nav-link:focus {
-  outline: 2px solid #667eea !important;
-  outline-offset: 2px !important;
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
 }
 
 .hamburger-btn:focus {
-  outline: 2px solid #667eea !important;
-  outline-offset: 2px !important;
-}
-
-/* Correction pour les transitions */
-.ultra-nav {
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-/* Assurer que les particules ne gênent pas */
-.nav-particles {
-  pointer-events: none !important;
-}
-
-/* Correction de la barre de progression */
-.scroll-progress-bar {
-  pointer-events: none !important;
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
 }

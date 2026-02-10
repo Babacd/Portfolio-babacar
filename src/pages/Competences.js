@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { 
   FaReact, FaJs, FaHtml5, FaCss3Alt, FaNode, FaPython, 
@@ -7,13 +7,52 @@ import {
 import { 
   SiTypescript, SiMongodb, SiPostgresql, SiExpress, 
   SiTailwindcss, SiNextdotjs, SiFirebase, SiRedux,
-  SiMysql, SiLinux, SiPostman, SiVscodium
+  SiMysql, SiLinux, SiPostman, SiVscodium,
+  SiKubernetes, SiJenkins, SiGithubactions, SiTerraform,
+  SiNginx, SiAnsible, SiPrometheus, SiGrafana,
+  SiWireshark, SiKalilinux, SiBurpsuite, SiOpenzeppelin,
+  SiSnyk, SiHashicorp
 } from 'react-icons/si';
+import { FaShieldAlt, FaLock } from 'react-icons/fa';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/Competences.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Competences = () => {
   const [activeCategory, setActiveCategory] = useState('frontend');
   const [hoveredSkill, setHoveredSkill] = useState(null);
+  const sectionRef = useRef(null);
+  const statsRef = useRef(null);
+
+  // GSAP counter animations for stats
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!statsRef.current) return;
+      const statNumbers = statsRef.current.querySelectorAll('.stat-number');
+      statNumbers.forEach((el) => {
+        const target = parseInt(el.textContent);
+        if (isNaN(target)) return;
+        const suffix = el.textContent.replace(/\d+/, '');
+        const counter = { value: 0 };
+        gsap.to(counter, {
+          value: target,
+          duration: 2.5,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+          onUpdate: () => {
+            el.textContent = Math.round(counter.value) + suffix;
+          },
+        });
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   const skillsData = {
     frontend: [
@@ -35,10 +74,28 @@ const Competences = () => {
       { name: 'MySQL', level: 65, icon: SiMysql, color: '#4479A1', description: 'Système de gestion de base de données' },
       { name: 'Firebase', level: 75, icon: SiFirebase, color: '#FFCA28', description: 'Plateforme de développement Google' }
     ],
+    devops: [
+      { name: 'Docker', level: 75, icon: FaDocker, color: '#2496ED', description: 'Conteneurisation d\'applications' },
+      { name: 'Kubernetes', level: 65, icon: SiKubernetes, color: '#326CE5', description: 'Orchestration de conteneurs' },
+      { name: 'AWS', level: 65, icon: FaAws, color: '#FF9900', description: 'Services cloud Amazon' },
+      { name: 'GitHub Actions', level: 80, icon: SiGithubactions, color: '#2088FF', description: 'CI/CD automatisé' },
+      { name: 'Jenkins', level: 60, icon: SiJenkins, color: '#D24939', description: 'Serveur d\'automatisation CI/CD' },
+      { name: 'Terraform', level: 60, icon: SiTerraform, color: '#7B42BC', description: 'Infrastructure as Code' },
+      { name: 'Nginx', level: 70, icon: SiNginx, color: '#009639', description: 'Serveur web & reverse proxy' },
+      { name: 'Ansible', level: 55, icon: SiAnsible, color: '#EE0000', description: 'Automatisation de configuration' }
+    ],
+    security: [
+      { name: 'OWASP', level: 70, icon: FaShieldAlt, color: '#FF6633', description: 'Sécurité des applications web' },
+      { name: 'Burp Suite', level: 65, icon: SiBurpsuite, color: '#FF6633', description: 'Test de pénétration web' },
+      { name: 'Wireshark', level: 60, icon: SiWireshark, color: '#1679A7', description: 'Analyse de paquets réseau' },
+      { name: 'Kali Linux', level: 60, icon: SiKalilinux, color: '#557C94', description: 'Distribution pentest' },
+      { name: 'Vault', level: 55, icon: SiHashicorp, color: '#FFEC6E', description: 'Gestion des secrets' },
+      { name: 'Snyk', level: 65, icon: SiSnyk, color: '#4C4A73', description: 'Sécurité des dépendances' },
+      { name: 'SSL/TLS', level: 75, icon: FaLock, color: '#00B140', description: 'Chiffrement & certificats' },
+      { name: 'OpenZeppelin', level: 60, icon: SiOpenzeppelin, color: '#4E5EE4', description: 'Smart contracts sécurisés' }
+    ],
     tools: [
       { name: 'Git', level: 85, icon: FaGitAlt, color: '#F05032', description: 'Système de contrôle de version' },
-      { name: 'Docker', level: 70, icon: FaDocker, color: '#2496ED', description: 'Plateforme de conteneurisation' },
-      { name: 'AWS', level: 60, icon: FaAws, color: '#FF9900', description: 'Services cloud Amazon' },
       { name: 'VS Code', level: 95, icon: SiVscodium, color: '#007ACC', description: 'Éditeur de code source' },
       { name: 'Figma', level: 75, icon: FaFigma, color: '#F24E1E', description: 'Outil de design UI/UX' },
       { name: 'Postman', level: 80, icon: SiPostman, color: '#FF6C37', description: 'Outil de test d\'API' },
@@ -50,6 +107,8 @@ const Competences = () => {
   const categories = [
     { id: 'frontend', name: 'Frontend', icon: '🎨' },
     { id: 'backend', name: 'Backend', icon: '⚙️' },
+    { id: 'devops', name: 'DevOps', icon: '🚀' },
+    { id: 'security', name: 'Sécurité', icon: '🔒' },
     { id: 'tools', name: 'Outils', icon: '🛠️' }
   ];
 
@@ -90,8 +149,10 @@ const Competences = () => {
     <motion.section 
       id="COMPETENCES" 
       className="competences-section"
+      ref={sectionRef}
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
       variants={containerVariants}
     >
       <div className="competences-container">
@@ -120,6 +181,8 @@ const Competences = () => {
         <motion.div 
           className="skills-grid"
           key={activeCategory}
+          initial="hidden"
+          animate="visible"
           variants={containerVariants}
         >
           {skillsData[activeCategory].map((skill, index) => {
@@ -158,7 +221,8 @@ const Competences = () => {
                       style={{ backgroundColor: skill.color }}
                       variants={progressVariants}
                       initial="initial"
-                      animate="animate"
+                      whileInView="animate"
+                      viewport={{ once: true }}
                       custom={skill.level}
                     />
                   </div>
@@ -178,10 +242,10 @@ const Competences = () => {
           })}
         </motion.div>
 
-        <motion.div className="competences-footer" variants={itemVariants}>
+        <motion.div className="competences-footer" variants={itemVariants} ref={statsRef}>
           <div className="stats-grid">
             <div className="stat-item">
-              <span className="stat-number">20+</span>
+              <span className="stat-number">36+</span>
               <span className="stat-label">Technologies</span>
             </div>
             <div className="stat-item">

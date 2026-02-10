@@ -1,21 +1,76 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { 
   FaDownload, FaMapMarkerAlt, FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaWhatsapp
 } from 'react-icons/fa';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/About.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const About = () => {
+  const sectionRef = useRef(null);
+  const skillTagsRef = useRef(null);
+  const contactItemsRef = useRef(null);
+
   const personalInfo = {
     name: 'Babacar Diop',
-    title: 'Développeur Full-Stack',
+    title: 'Développeur Full-Stack & DevSecOps',
     location: 'Dakar, Sénégal',
     email: 'babacd345@gmail.com',
     phone: '+221 77 869 56 11',
-    linkedin: 'linkedin.com/in/babacar-diop',
+    linkedin: 'www.linkedin.com/in/babacd345',
     github: 'github.com/Babacd'
   };
 
+  // GSAP ScrollTrigger animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Skill tags staggered entrance
+      if (skillTagsRef.current) {
+        gsap.fromTo(
+          skillTagsRef.current.children,
+          { opacity: 0, scale: 0.7, y: 30 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.12,
+            ease: 'back.out(1.7)',
+            scrollTrigger: {
+              trigger: skillTagsRef.current,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // Contact items slide-in
+      if (contactItemsRef.current) {
+        gsap.fromTo(
+          contactItemsRef.current.children,
+          { opacity: 0, x: -40 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.5,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: contactItemsRef.current,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -52,8 +107,10 @@ const About = () => {
     <motion.section 
       id="PROFIL" 
       className="about-section"
+      ref={sectionRef}
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
       variants={containerVariants}
     >
       <div className="about-container">
@@ -153,16 +210,18 @@ const About = () => {
               
               <div className="profile-description">
                 <p>
-                  Technicien supérieur en Génie Logiciel et Administration Réseau. Passionné par le développement d’applications modernes et la gestion des infrastructures informatiques, je crée des projets complets alliant Flutter, Node.js, PostgreSQL et d’autres technologies web et mobiles.
-Sur ce portfolio, vous trouverez mes réalisations personnelles et professionnelles : clones d’applications, projets académiques et expérimentations techniques. Chaque projet est pensé pour démontrer mes compétences en programmation, conception et déploiement.
-Je suis constamment en apprentissage et prêt à relever de nouveaux défis techniques pour transformer des idées en solutions concrètes.
-  
+                  Ingénieur en Génie Logiciel passionné par l'ensemble du cycle de vie des applications — du développement frontend et backend au déploiement cloud, en passant par la sécurité et l'infrastructure. Je conçois des solutions complètes avec React, Node.js, Python et des architectures modernes.
                 </p>
-            
+                <p>
+                  Spécialisé en DevOps (Docker, Kubernetes, Terraform, CI/CD) et en cybersécurité (OWASP, pentesting, SIEM), je construis des systèmes robustes, scalables et sécurisés. Du développement mobile avec React Native aux pipelines d'automatisation, chaque projet reflète une approche full-stack maîtrisée de bout en bout.
+                </p>
+                <p>
+                  Toujours en veille technologique, je transforme des idées ambitieuses en solutions concrètes et performantes — avec plus de 36 technologies à mon actif.
+                </p>
               </div>
 
               {/* Informations de contact */}
-              <div className="contact-info">
+              <div className="contact-info" ref={contactItemsRef}>
                 <div className="contact-item">
                   <FaMapMarkerAlt />
                   <span>{personalInfo.location}</span>
@@ -200,7 +259,7 @@ Je suis constamment en apprentissage et prêt à relever de nouveaux défis tech
           <h2 className="section-title">
             <span className="gradient-text">Expertise Technique</span>
           </h2>
-          <div className="skills-tags">
+          <div className="skills-tags" ref={skillTagsRef}>
             <span className="skill-tag frontend">Frontend Development</span>
             <span className="skill-tag backend">Backend Development</span>
             <span className="skill-tag database">Bases de Données</span>
