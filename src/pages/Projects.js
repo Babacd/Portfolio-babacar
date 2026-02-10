@@ -191,29 +191,45 @@ const Projects = () => {
     }
   };
 
-  // Effet de particules spatial mais plus subtil
+  // Effet de particules spatial mais plus subtil - optimized with proper cleanup
   useEffect(() => {
+    const particlesCreated = [];
+    
     const createParticle = () => {
+      const container = document.querySelector('.projects-section');
+      if (!container) return;
+      
       const particle = document.createElement('div');
       particle.className = 'space-particle';
       particle.style.left = Math.random() * 100 + '%';
       particle.style.animationDuration = (Math.random() * 4 + 3) + 's';
-      particle.style.opacity = Math.random() * 0.3 + 0.1;
+      particle.style.opacity = Math.random() * 0.2 + 0.05;
       
-      const container = document.querySelector('.projects-section');
-      if (container) {
-        container.appendChild(particle);
-        
-        setTimeout(() => {
-          if (container.contains(particle)) {
-            container.removeChild(particle);
-          }
-        }, 7000);
-      }
+      container.appendChild(particle);
+      particlesCreated.push(particle);
+      
+      // Auto-remove after animation
+      setTimeout(() => {
+        if (container.contains(particle)) {
+          container.removeChild(particle);
+          const index = particlesCreated.indexOf(particle);
+          if (index > -1) particlesCreated.splice(index, 1);
+        }
+      }, 7000);
     };
 
-    const particleInterval = setInterval(createParticle, 1000);
-    return () => clearInterval(particleInterval);
+    // Create particles less frequently for performance
+    const particleInterval = setInterval(createParticle, 2000);
+    
+    // Cleanup function
+    return () => {
+      clearInterval(particleInterval);
+      particlesCreated.forEach(particle => {
+        if (particle.parentNode) {
+          particle.parentNode.removeChild(particle);
+        }
+      });
+    };
   }, []);
 
   return (

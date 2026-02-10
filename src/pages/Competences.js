@@ -181,15 +181,15 @@ const Competences = () => {
         <motion.div className="competences-footer" variants={itemVariants}>
           <div className="stats-grid">
             <div className="stat-item">
-              <span className="stat-number">25+</span>
+              <span className="stat-number">20+</span>
               <span className="stat-label">Technologies</span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">3+</span>
+              <span className="stat-number">2+</span>
               <span className="stat-label">Années d'expérience</span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">50+</span>
+              <span className="stat-number">10+</span>
               <span className="stat-label">Projets réalisés</span>
             </div>
           </div>

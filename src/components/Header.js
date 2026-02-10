@@ -167,7 +167,7 @@ const Header = () => {
               </div>
               <div className="logo-text">
                 <span className="logo-name">Babacar</span>
-                <span className="logo-subtitle">Dev Full Stack</span>
+                <span className="logo-subtitle">Ingénieur Logiciel</span>
               </div>
             </motion.a>
           </motion.div>

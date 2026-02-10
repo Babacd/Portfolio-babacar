@@ -1,6 +1,7 @@
 // src/App.js
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/variables.css'; // Centralized design system - must be first
 import Header from './components/Header';
 import Accueil from './pages/Accueil';
 import About from './pages/About';
@@ -8,15 +9,23 @@ import Competences from'./pages/Competences';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import Footer from './components/Footer';
-import './styles/App.css'; // Assure-toi que ce fichier est dans src/styles
-import './styles/Responsive.css'; // Corrections responsive globales
-import './styles/ResponsiveFixes.css'; // Corrections finales pour mobile
-import './styles/NavigationFixes.css'; // Corrections spécifiques pour la navigation
-import './styles/MobileClickFix.css'; // Correction des liens non cliquables sur mobile
+import './styles/App.css';
+import './styles/Responsive.css';
+import './styles/ResponsiveFixes.css';
+import './styles/NavigationFixes.css';
+import './styles/MobileClickFix.css';
+
+// Lazy load Scene3D for performance (heavy 3D component)
+const Scene3D = lazy(() => import('./components/Scene3D'));
 
 function App() {
   return (
     <div className="App">
+      {/* Immersive Three.js 3D Background */}
+      <Suspense fallback={null}>
+        <Scene3D />
+      </Suspense>
+      
       <Header />
       <Accueil />
       <About />

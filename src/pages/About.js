@@ -7,13 +7,13 @@ import '../styles/About.css';
 
 const About = () => {
   const personalInfo = {
-    
+    name: 'Babacar Diop',
     title: 'Développeur Full-Stack',
     location: 'Dakar, Sénégal',
     email: 'babacd345@gmail.com',
     phone: '+221 77 869 56 11',
-    linkedin: 'linkedin.com/in/babacar-diopwww.linkedin.com/',
-    github: 'github.com/babacar'
+    linkedin: 'linkedin.com/in/babacar-diop',
+    github: 'github.com/Babacd'
   };
 
 
@@ -114,7 +114,7 @@ const About = () => {
                     <div className="photo-placeholder">
                       <div className="placeholder-content">
                         <div className="initials">BD</div>
-                        <div className="placeholder-title">Babacar Dieye</div>
+                        <div className="placeholder-title">Babacar Diop</div>
                         <div className="placeholder-subtitle">Full Stack Dev</div>
                       </div>
                       <div className="placeholder-glow"></div>
