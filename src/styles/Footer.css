@@ -2,15 +2,17 @@
 
 .modern-footer {
   position: relative;
-  background: linear-gradient(135deg, 
-    #0c0c0c 0%, 
-    #1a1a2e 25%, 
-    #16213e 50%, 
-    #0f3460 75%, 
-    #0c0c0c 100%
-  );
+  /* background: linear-gradient(135deg, 
+    rgba(12, 12, 12, 0.85) 0%, 
+    rgba(26, 26, 46, 0.85) 25%, 
+    rgba(22, 33, 62, 0.85) 50%, 
+    rgba(15, 52, 96, 0.85) 75%, 
+    rgba(12, 12, 12, 0.85) 100%
+  ); */
   background-size: 400% 400%;
   animation: footerGradientShift 15s ease infinite;
+  /* backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px); */
   color: #ffffff;
   overflow: hidden;
   margin-top: auto;
@@ -519,21 +521,30 @@
 @media (max-width: 768px) {
   .modern-footer {
     padding: 40px 0 20px;
+    min-height: auto;
   }
   
   .footer-container {
-    padding: 0 20px;
+    padding: 0 1rem;
   }
   
   .footer-main {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 1.5rem;
+  }
+  
+  .footer-section {
+    padding: 1.2rem;
+  }
+
+  .footer-description {
+    font-size: 0.9rem;
   }
   
   .footer-bottom {
     flex-direction: column;
     text-align: center;
-    gap: 15px;
+    gap: 12px;
   }
   
   .footer-signature p {
@@ -541,52 +552,103 @@
   }
   
   .social-grid {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     justify-items: center;
+    gap: 10px;
+  }
+
+  .social-link {
+    width: 44px;
+    height: 44px;
   }
   
   .footer-stats {
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stat-item {
+    padding: 8px 12px;
   }
   
   .scroll-to-top {
     bottom: 20px;
     right: 20px;
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-divider {
+    margin: 20px 0;
+  }
+
+  .logo-text h3 {
+    font-size: 20px;
+  }
+
+  .footer-links h4,
+  .footer-social h4 {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 480px) {
+  .footer-container {
+    padding: 0 0.8rem;
+  }
+
   .footer-section {
-    padding: 15px;
+    padding: 1rem;
   }
   
   .logo-container {
-    width: 50px;
-    height: 50px;
-  }
-  
-  .logo-letter {
-    font-size: 24px;
-  }
-  
-  .logo-text h3 {
-    font-size: 20px;
-  }
-  
-  .social-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  
-  .social-link {
     width: 45px;
     height: 45px;
   }
   
+  .logo-letter {
+    font-size: 22px;
+  }
+  
+  .logo-text h3 {
+    font-size: 18px;
+  }
+  
+  .social-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  
   .footer-stats {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .stat-item {
+    padding: 8px 10px;
+  }
+
+  .copyright p {
+    font-size: 12px;
+  }
+
+  .footer-signature p {
+    font-size: 12px;
+  }
+
+  .footer-skills {
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    padding: 5px 10px;
   }
 }

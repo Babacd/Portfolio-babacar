@@ -1,18 +1,60 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaGithub, FaExternalLinkAlt, FaReact, FaNodeJs, FaDatabase, 
-  FaMobile, FaCode, FaSearch
+  FaMobile, FaCode, FaSearch, FaShieldAlt, FaServer
 } from 'react-icons/fa';
 import { 
-  SiJavascript, SiTypescript, SiPython, SiMongodb, SiPostgresql, 
-  SiFirebase, SiAmazonwebservices, SiDocker, SiFigma, SiTailwindcss
+  SiJavascript, SiTypescript, SiPython, SiMongodb,
+  SiAmazonwebservices, SiDocker, SiKubernetes, SiTerraform, 
+  SiGithubactions, SiBurpsuite, SiSnyk, SiFirebase
 } from 'react-icons/si';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/Projects.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const sectionRef = useRef(null);
+
+  // GSAP 3D tilt effect on project cards
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach((card) => {
+        const handleMouseMove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = (y - centerY) / centerY * -8;
+          const rotateY = (x - centerX) / centerX * 8;
+          gsap.to(card, {
+            rotateX,
+            rotateY,
+            transformPerspective: 800,
+            duration: 0.4,
+            ease: 'power2.out',
+          });
+        };
+        const handleMouseLeave = () => {
+          gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.6,
+            ease: 'elastic.out(1, 0.5)',
+          });
+        };
+        card.addEventListener('mousemove', handleMouseMove);
+        card.addEventListener('mouseleave', handleMouseLeave);
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, [activeFilter, searchTerm]);
 
   const projects = [
     {
@@ -30,7 +72,7 @@ const Projects = () => {
     {
       id: 2,
       title: 'Application E-Commerce React',
-      description: 'Boutique en ligne complète avec panier d\'achats, système de paiement, gestion des produits et interface d\'administration. Design moderne et responsive.',
+      description: 'Boutique en ligne complète avec panier d\'achats, système de paiement Stripe, gestion des produits et interface d\'administration. Design moderne et responsive.',
       category: 'fullstack',
       technologies: ['React', 'Node.js', 'MongoDB', 'Express', 'Stripe API'],
       imageUrl: '/assets/images/ecommerce-project.jpg',
@@ -65,51 +107,75 @@ const Projects = () => {
     },
     {
       id: 5,
-      title: 'Application Mobile React Native',
-      description: 'App mobile cross-platform avec navigation native, intégration caméra, notifications push et synchronisation offline. Design Material et iOS.',
-      category: 'mobile',
-      technologies: ['React Native', 'Expo', 'Firebase', 'AsyncStorage', 'Push Notifications'],
-      imageUrl: '/assets/images/mobile-app.jpg',
-      githubUrl: 'https://github.com/babacar/mobile-app-rn',
-      liveUrl: 'https://expo.dev/@babacar/mobile-app',
+      title: 'Pipeline CI/CD Multi-Environnement',
+      description: 'Pipeline d\'intégration et déploiement continu avec GitHub Actions, tests automatisés, analyse de code, staging et production. Déploiement blue-green avec rollback automatique.',
+      category: 'devops',
+      technologies: ['GitHub Actions', 'Docker', 'AWS', 'Terraform', 'Bash'],
+      imageUrl: '/assets/images/cicd-pipeline.jpg',
+      githubUrl: 'https://github.com/babacar/cicd-pipeline',
+      liveUrl: '',
       featured: true,
-      status: 'in-progress'
+      status: 'completed'
     },
     {
       id: 6,
-      title: 'Système de Gestion Scolaire',
-      description: 'Plateforme complète de gestion d\'établissement scolaire avec modules élèves, professeurs, notes et planning. Interface moderne et fonctionnelle.',
-      category: 'fullstack',
-      technologies: ['React', 'Laravel', 'MySQL', 'Bootstrap', 'PDF Generator'],
-      imageUrl: '/assets/images/school-management.jpg',
-      githubUrl: 'https://github.com/babacar/school-management',
-      liveUrl: 'https://school-babacar.herokuapp.com',
+      title: 'Infrastructure as Code - Cloud AWS',
+      description: 'Provisionnement automatisé d\'une infrastructure cloud complète : VPC, ECS Fargate, RDS, ALB, CloudFront et monitoring. Le tout versionné et reproductible.',
+      category: 'devops',
+      technologies: ['Terraform', 'AWS', 'Docker', 'CloudWatch', 'Python'],
+      imageUrl: '/assets/images/iac-aws.jpg',
+      githubUrl: 'https://github.com/babacar/iac-aws-infra',
+      liveUrl: '',
       featured: false,
       status: 'completed'
     },
     {
       id: 7,
-      title: 'Bot Discord Intelligent',
-      description: 'Bot Discord multifonctionnel avec commandes personnalisées, modération automatique, système de niveaux et intégration API musicale.',
-      category: 'backend',
-      technologies: ['Python', 'Discord.py', 'SQLite', 'YouTube API', 'Heroku'],
-      imageUrl: '/assets/images/discord-bot.jpg',
-      githubUrl: 'https://github.com/babacar/discord-bot',
-      liveUrl: 'https://discord.com/invite/bot-babacar',
-      featured: false,
-      status: 'completed'
+      title: 'Orchestration Kubernetes - Microservices',
+      description: 'Déploiement d\'une architecture microservices sur Kubernetes avec Helm charts, auto-scaling, service mesh Istio et observabilité complète via Prometheus/Grafana.',
+      category: 'devops',
+      technologies: ['Kubernetes', 'Docker', 'Helm', 'Prometheus', 'Grafana'],
+      imageUrl: '/assets/images/k8s-microservices.jpg',
+      githubUrl: 'https://github.com/babacar/k8s-microservices',
+      liveUrl: '',
+      featured: true,
+      status: 'in-progress'
     },
     {
       id: 8,
-      title: 'Landing Page Business',
-      description: 'Site vitrine moderne pour entreprise avec animations CSS, formulaire de contact, optimisation SEO et design responsive. Performance optimisée.',
-      category: 'frontend',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'SASS', 'Webpack'],
-      imageUrl: '/assets/images/landing-page.jpg',
-      githubUrl: 'https://github.com/babacar/business-landing',
-      liveUrl: 'https://business-babacar.netlify.app',
-      featured: false,
+      title: 'Scanner de Vulnérabilités Web',
+      description: 'Outil automatisé de détection de failles OWASP Top 10 : injection SQL, XSS, CSRF, SSRF. Génère des rapports détaillés avec niveaux de criticité et recommandations de remédiation.',
+      category: 'security',
+      technologies: ['Python', 'Burp Suite', 'OWASP ZAP', 'SQLMap', 'Docker'],
+      imageUrl: '/assets/images/vuln-scanner.jpg',
+      githubUrl: 'https://github.com/babacar/web-vuln-scanner',
+      liveUrl: '',
+      featured: true,
       status: 'completed'
+    },
+    {
+      id: 9,
+      title: 'SIEM & Monitoring de Sécurité',
+      description: 'Plateforme de surveillance centralisée avec collecte de logs, détection d\'anomalies par machine learning, alerting en temps réel et tableaux de bord de sécurité.',
+      category: 'security',
+      technologies: ['Python', 'Elasticsearch', 'Kibana', 'Docker', 'Snyk'],
+      imageUrl: '/assets/images/siem-monitoring.jpg',
+      githubUrl: 'https://github.com/babacar/siem-platform',
+      liveUrl: '',
+      featured: true,
+      status: 'in-progress'
+    },
+    {
+      id: 10,
+      title: 'Application Mobile React Native',
+      description: 'App mobile cross-platform iOS & Android avec authentification biométrique, mode offline-first, notifications push et synchronisation cloud. UX native et animations 60fps.',
+      category: 'mobile',
+      technologies: ['React Native', 'TypeScript', 'Firebase', 'Redux', 'Reanimated'],
+      imageUrl: '/assets/images/mobile-app.jpg',
+      githubUrl: 'https://github.com/babacar/mobile-app-rn',
+      liveUrl: 'https://expo.dev/@babacar/mobile-app',
+      featured: true,
+      status: 'in-progress'
     }
   ];
 
@@ -118,6 +184,8 @@ const Projects = () => {
     { id: 'fullstack', label: 'Full-Stack', icon: FaReact },
     { id: 'frontend', label: 'Frontend', icon: FaCode },
     { id: 'backend', label: 'Backend', icon: FaDatabase },
+    { id: 'devops', label: 'DevOps', icon: FaServer },
+    { id: 'security', label: 'Sécurité', icon: FaShieldAlt },
     { id: 'mobile', label: 'Mobile', icon: FaMobile }
   ];
 
@@ -130,12 +198,14 @@ const Projects = () => {
       'TypeScript': SiTypescript,
       'Python': SiPython,
       'MongoDB': SiMongodb,
-      'PostgreSQL': SiPostgresql,
-      'Firebase': SiFirebase,
       'AWS': SiAmazonwebservices,
       'Docker': SiDocker,
-      'Figma API': SiFigma,
-      'Tailwind': SiTailwindcss
+      'Kubernetes': SiKubernetes,
+      'Terraform': SiTerraform,
+      'GitHub Actions': SiGithubactions,
+      'Burp Suite': SiBurpsuite,
+      'Snyk': SiSnyk,
+      'Firebase': SiFirebase
     };
     return icons[tech] || FaCode;
   };
@@ -236,8 +306,10 @@ const Projects = () => {
     <motion.section 
       id="REALISATIONS" 
       className="projects-section"
+      ref={sectionRef}
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.05 }}
       variants={containerVariants}
     >
       {/* Fond spatial animé */}

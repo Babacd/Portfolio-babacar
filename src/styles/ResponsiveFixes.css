@@ -2,17 +2,17 @@
 
 /* Corrections globales pour éviter les débordements */
 html {
-  overflow-x: hidden !important;
+  overflow-x: hidden;
 }
 
 body {
-  overflow-x: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 * {
-  box-sizing: border-box !important;
+  box-sizing: border-box;
 }
 
 /* Correction des débordements sur toutes les sections */
@@ -21,48 +21,24 @@ body {
 .competences-container,
 .projects-container,
 .contact-container {
-  max-width: 100vw !important;
-  overflow-x: hidden !important;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 /* Correction des images qui débordent */
 img {
-  max-width: 100% !important;
-  height: auto !important;
+  max-width: 100%;
+  height: auto;
 }
 
-/* Corrections pour les écrans très petits */
+/* Corrections pour les écrans très petits (320px) */
 @media (max-width: 320px) {
   .ultra-header {
-    padding: 0 0.5rem !important;
+    padding: 0 0.5rem;
   }
-  
+
   .header-container {
-    padding: 0 0.5rem !important;
-  }
-  
-  .accueil-container,
-  .about-container,
-  .competences-container,
-  .projects-container,
-  .contact-container {
-    padding: 0 0.5rem !important;
-  }
-  
-  .highlight {
-    font-size: 1.8rem !important;
-  }
-  
-  .projects-title,
-  .about-title,
-  .competences-title,
-  .contact-title {
-    font-size: 1.8rem !important;
-  }
-  
-  .nav-link {
-    font-size: 0.8rem !important;
-    padding: 0.6rem 1rem !important;
+    padding: 0 0.5rem;
   }
 }
 
@@ -70,90 +46,55 @@ img {
 @media (max-width: 768px) {
   /* Forcer le texte à ne pas déborder */
   p, h1, h2, h3, h4, h5, h6, span, div {
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-    hyphens: auto !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
-  
-  /* Améliorer l'espacement vertical */
-  section {
-    padding-top: 6rem !important;
-    padding-bottom: 4rem !important;
-  }
-  
+
   /* Corriger les marges négatives problématiques */
   .projects-grid,
   .competences-grid,
   .contact-content {
-    margin: 0 !important;
+    margin: 0;
   }
 }
 
 /* Correction pour les écrans en orientation paysage mobile */
 @media (max-width: 768px) and (orientation: landscape) {
   .ultra-nav {
-    padding: 1rem !important;
-    overflow-y: auto !important;
+    padding: 1rem;
+    overflow-y: auto;
   }
-  
-  .nav-list {
-    gap: 0.5rem !important;
-  }
-  
-  .nav-link {
-    padding: 0.6rem 1rem !important;
-    font-size: 0.9rem !important;
-  }
-  
-  .accueil-container {
-    margin-top: 4rem !important;
-    padding: 1rem !important;
-  }
-  
-  section {
-    padding-top: 4rem !important;
-    padding-bottom: 2rem !important;
-  }
-}
 
-/* Correction pour Safari iOS */
-@supports (-webkit-appearance: none) {
-  .ultra-nav {
-    height: 100vh !important;
-    height: -webkit-fill-available !important;
+  .nav-list {
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
   }
 }
 
 /* Amélioration des performances d'animation sur mobile */
 @media (max-width: 768px) {
   * {
-    will-change: auto !important;
-  }
-  
-  .ultra-nav,
-  .hamburger-menu,
-  .nav-link {
-    will-change: transform !important;
+    will-change: auto;
   }
 }
 
-/* Correction des boutons trop petits sur mobile */
+/* Correction des boutons trop petits sur mobile — touch target min 44px */
 @media (max-width: 768px) {
   button,
   .btn,
   .action-btn,
   .filter-btn,
-  .contact-btn,
-  a {
-    min-height: 44px !important;
-    min-width: 44px !important;
+  a[href] {
+    min-height: 44px;
   }
-  
-  /* Augmenter la zone de clic pour les liens */
+
   .nav-link,
   .social-link {
-    padding: 1rem !important;
-    min-height: 48px !important;
+    min-height: 44px;
   }
 }
 
@@ -164,24 +105,21 @@ img {
   input[type="tel"],
   textarea,
   select {
-    font-size: 16px !important;
+    font-size: 16px;
   }
 }
 
 /* Amélioration de l'accessibilité tactile */
 @media (max-width: 768px) {
-  /* Espacement minimum entre les éléments cliquables */
-  .nav-link + .nav-link,
-  .filter-btn + .filter-btn,
-  .action-btn + .action-btn {
-    margin-top: 8px !important;
-  }
-  
-  /* Indication visuelle plus claire des éléments interactifs */
   .nav-link:active,
   .filter-btn:active,
   .action-btn:active {
-    background-color: rgba(102, 126, 234, 0.3) !important;
-    transform: scale(0.98) !important;
+    background-color: rgba(102, 126, 234, 0.3);
+    transform: scale(0.98);
+  }
+
+  /* Disable double-tap zoom */
+  * {
+    touch-action: manipulation;
   }
 }

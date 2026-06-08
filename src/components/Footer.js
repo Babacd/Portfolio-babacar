@@ -19,7 +19,7 @@ import {
   faLinkedin, 
   faTwitter, 
   faWhatsapp,
-  faTelegram,
+  faInstagram,
   faDiscord
 } from '@fortawesome/free-brands-svg-icons';
 import '../styles/Footer.css';
@@ -75,7 +75,7 @@ const Footer = () => {
     },
     { 
       icon: faLinkedin, 
-      url: 'https://linkedin.com/in/babacar-dieye', 
+      url: 'https://www.linkedin.com/in/babacd345/', 
       name: 'LinkedIn',
       color: '#0077b5'
     },
@@ -86,10 +86,10 @@ const Footer = () => {
       color: '#25d366'
     },
     { 
-      icon: faTelegram, 
-      url: 'https://t.me/babacd345', 
-      name: 'Telegram',
-      color: '#0088cc'
+      icon: faInstagram, 
+      url: 'https://www.instagram.com/don8baba/', 
+      name: 'Instagram',
+      color: '#E4405F'
     },
     { 
       icon: faTwitter, 

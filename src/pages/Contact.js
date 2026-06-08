@@ -8,14 +8,16 @@ import {
   faMapMarkerAlt, 
   faPaperPlane,
   faRocket,
-  faStar,
-  faHeart,
   faSpinner,
   faCheck,
   faTimes
 } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedin, faWhatsapp, faTelegram } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedin, faWhatsapp, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import emailjs from 'emailjs-com';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 
 const Contact = () => {
@@ -34,6 +36,41 @@ const Contact = () => {
   });
 
   const particlesRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  // GSAP ScrollTrigger animations for Contact
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Animate form inputs sequentially
+      gsap.fromTo(
+        '.input-group',
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.form-container',
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      // Magnetic effect on social links
+      document.querySelectorAll('.social-link').forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+          gsap.to(link, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' });
+        });
+        link.addEventListener('mouseleave', () => {
+          gsap.to(link, { scale: 1, duration: 0.4, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   // Initialisation d'EmailJS avec User ID (méthode alternative)
   useEffect(() => {
@@ -211,7 +248,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="CONTACT">
+    <section id="CONTACT" ref={sectionRef}>
       {/* Particules d'arrière-plan */}
       <div ref={particlesRef} className="particles-background"></div>
       
@@ -230,7 +267,7 @@ const Contact = () => {
               animationDelay: Math.random() * 3 + 's'
             }}
           >
-            <FontAwesomeIcon icon={faStar} />
+            ✦
           </div>
         ))}
       </div>
@@ -238,7 +275,8 @@ const Contact = () => {
       <motion.div 
         className="contact-title-section"
         initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1, delay: 0.2 }}
       >
         <div className="title-container">
@@ -271,7 +309,8 @@ const Contact = () => {
         className="contact-container"
         variants={containerVariants}
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
       >
         {/* Partie formulaire ultra-moderne */}
         <motion.div className="form-container" variants={formVariants}>
@@ -487,11 +526,10 @@ const Contact = () => {
                 whileTap={{ scale: 0.9 }}
               >
                 <FontAwesomeIcon icon={faGithub} />
-                <span>GitHub</span>
               </motion.a>
               
               <motion.a 
-                href="https://linkedin.com/in/babacar-dieye" 
+                href="https://www.linkedin.com/in/babacd345/" 
                 className="social-link linkedin-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -499,19 +537,17 @@ const Contact = () => {
                 whileTap={{ scale: 0.9 }}
               >
                 <FontAwesomeIcon icon={faLinkedin} />
-                <span>LinkedIn</span>
               </motion.a>
               
               <motion.a 
-                href="https://t.me/babacd345" 
-                className="social-link telegram-link"
+                href="https://www.instagram.com/don8baba/" 
+                className="social-link instagram-link"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.2, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <FontAwesomeIcon icon={faTelegram} />
-                <span>Telegram</span>
+                <FontAwesomeIcon icon={faInstagram} />
               </motion.a>
             </div>
           </motion.div>
