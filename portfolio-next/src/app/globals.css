@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Design tokens ===== */
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* DAY — warm, luminous */
+  --bg: 246 244 238;        /* #F6F4EE */
+  --surface: 255 255 255;
+  --surface-2: 238 235 226;
+  --line: 20 24 42;
+  --ink: 20 24 42;          /* #14182A */
+  --ink-soft: 79 86 110;
+  --violet: 109 76 240;     /* #6D4CF0 */
+  --teal: 13 148 136;       /* #0D9488 */
+  --gold: 202 138 4;        /* #CA8A04 */
+  --glow: 109 76 240;
+}
+
+.dark {
+  /* NIGHT — deep indigo, aurora */
+  --bg: 9 13 28;            /* #090D1C */
+  --surface: 19 26 46;      /* #131A2E */
+  --surface-2: 27 36 61;
+  --line: 231 236 246;
+  --ink: 231 236 246;       /* #E7ECF6 */
+  --ink-soft: 150 161 192;
+  --violet: 139 124 255;    /* #8B7CFF */
+  --teal: 52 224 192;       /* #34E0C0 */
+  --gold: 246 196 83;       /* #F6C453 */
+  --glow: 139 124 255;
+}
+
+* {
+  border-color: rgb(var(--line) / 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* smooth day/night transition for the whole UI */
+  transition: background-color 0.7s ease, color 0.7s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--violet) / 0.85);
+  color: white;
+}
+
+/* Thin, themed scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink) / 0.18);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--violet) / 0.5); }
+
+/* ===== Utilities ===== */
+.aurora-text {
+  background-image: linear-gradient(
+    100deg,
+    rgb(var(--violet)),
+    rgb(var(--teal)),
+    rgb(var(--gold)),
+    rgb(var(--violet))
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgb(var(--surface) / 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(var(--line) / 0.12);
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+
+.section-pad {
+  padding-top: clamp(5rem, 11vw, 9rem);
+  padding-bottom: clamp(5rem, 11vw, 9rem);
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
